@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Rekod NILAM SK Adin</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial;
+    margin: 10px;
+}
+h2 {
+    text-align: center;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 6px;
+}
+th {
+    background: #f0f0f0;
+}
+input {
+    width: 100%;
+}
+button {
+    padding: 5px;
+    margin: 2px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.hadir { background: #22c55e; color: white; }
+.tidak { background: #ef4444; color: white; }
+.done { background: #94a3b8 !important; cursor: not-allowed; }
+</style>
+
+</head>
+<body>
+
+<h2>Rekod Kehadiran Ibu Bapa<br>Program NILAM SK Adin</h2>
+
+<table id="jadual">
+<thead>
+<tr>
+<th>Bil</th>
+<th>Nama Murid</th>
+<th>Kelas</th>
+<th>Nama Penjaga</th>
+<th>Tindakan</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby0g8-PQDh4DK5CD0pxr4_pkxESgXofITzDI0xtWRS3hM_7MCn3t7G7WJhboqjN3waUYQ/exec";
+
+const dataMurid = [
+[1,"AIRA FALISHA ZUYYIN BINTI MOHD SAFUAN","Pra 2"],
+[2,"ELEANOR ELTHIA MUNUT ANAK MICHAEL GANIE","Pra 2"],
+[3,"JAYDEN CARLO ARAU JACKSON KALANG","Pra 2"],
+[4,"MARQUEZ KASSI ANAK JEFFERY","Pra 2"],
+[5,"MASLEYANA SHIKA ANAK JEMAT","Pra 2"],
+[6,"MUHAMMAD ADWA MIKAEL BIN MOHAMMAD AIMAN","Pra 2"],
+[7,"PETRUS LEONARD ANAK STEVERLY ARLLEYRIE","Pra 2"],
+[8,"ALEXSTER BANTA ANAK HENRY","1A"],
+[9,"ALFRED AWIN ANAK TEMARA","1A"],
+[10,"ALYA DARA SHASHA ANAK LAYANG","1A"],
+[11,"AUDREY SEDI ANAK LISLINE MAYAN","1A"],
+[12,"CARLISSA KYLA ANAK WIN","1A"],
+[13,"DANIEL IKOM ANAK STANLEY","1A"],
+[14,"FABRIZIO JUNI ANAK JACKSON PANTING","1A"],
+[15,"HELLY ANAK NIXON RABONG","1A"],
+[16,"JISTA ANAK DIGELOS IGAT","1A"],
+[17,"NELSON JAMPI ANAK GAMBONG","1A"],
+[18,"RAFAEL INSUL ANAK MARLYN MEK","1A"],
+[19,"RAFAELLA JOVELYN LENDAI ANAK RAYMOND","1A"],
+[20,"THORESWIN LOO ANAK THOMAS BROLIN","1A"],
+[21,"AGNES REBA ANAK REMONG","2A"],
+[22,"ANNUR ATHIRAH BINTI MOHD SAFUAN","2A"],
+[23,"CHRISTOPER LANDA ANAK BUNYAU","2A"],
+[24,"FERDILIEYCA SENNEY ANAK MICDILTON LAWAI","2A"],
+[25,"IVANNA BIAH ANAK NAONG","2A"],
+[26,"JACQUELINE ENSAYAN LIM","2A"],
+[27,"JIANA ANAK DIGELOS IGAT","2A"],
+[28,"JULIANA AMBAN ANAK JALIN","2A"],
+[29,"KELVIN LEONARDUS ANAK STEVERLY ALLEYRIE","2A"],
+[30,"MELVIN RAPHAEL ANAK FRANCIS ENGKAMAT","2A"],
+[31,"RAFAELEE RANGI ANAK RAYMOND","2A"],
+[32,"ALISCIA GARATU ANAK LABIN","3A"],
+[33,"ANDERSON ANGGO ANAK REMONG","3A"],
+[34,"CARLZ IVANDER UGAK ANAK CLARANCE","3A"],
+[35,"FELLINEENA MAYANG ANAK KUDI","3A"],
+[36,"GABRIEL GERRY ANAK MULING","3A"],
+[37,"HARIS SAMUEL ANAK HENRY GAING","3A"],
+[38,"IGNATIOUS ANAK JOHNNY","3A"],
+[39,"JOANNA MELVINA ANAK JOHNNY","3A"],
+[40,"JULIANA BANGI ANAK EKIE","3A"],
+[41,"MALINA TIMBONG ANAK LIBAU","3A"],
+[42,"MARIA TRACY ANAK TONY JOE","3A"],
+[43,"PETRIUS UJANG ANAK PHILIP ANDING","3A"],
+[44,"CHUA ANAK TEMEKA","4A"],
+[45,"CLAUDIA VANESSA UMING ANAK JACKSON TANDANG","4A"],
+[46,"DAHLIA DURRA ANAK EDWIN MANCHA","4A"],
+[47,"DANNY ACHOI ANAK MIRA","4A"],
+[48,"DERREN IKAU ANAK ERICKSON","4A"],
+[49,"EMMANUEL ANAK ANDY","4A"],
+[50,"EMMANUEL MATTEUS RAGAI ANAK EDWARD LANGGI","4A"],
+[51,"EVAIN ANAK ELEVATOR","4A"],
+[52,"JOEVYNUS SIGAU JACKSON KALANG","4A"],
+[53,"JOYSHYIANNA ANAK MELIKA","4A"],
+[54,"LOVIA IVY SEBI ANAK LAYANG","4A"],
+[55,"MARIFEL LEANNE ANAK ESUP","4A"],
+[56,"MORISSON MELING ANAK BABIT","4A"],
+[57,"RAFLICK PAWI ANAK MARLYN MEK","4A"],
+[58,"REYLEOSEN RIO MUSA","4A"],
+[59,"SALLYVIONNA EUNICE SIMAN ANAK MCALLIANCE INGGETTE","4A"],
+[60,"STANLEY GALANG KAMIS ANAK LENDAI","4A"],
+[61,"VALENTINA SYLVIA ANAK ROSE","4A"],
+[62,"ALEXSION VINCENT ANAK ACHUN","5A"],
+[63,"ALLYSHA ANAK BANA","5A"],
+[64,"BRANDON BAWED ANAK ALEN DINGGAT","5A"],
+[65,"CALVINE ANAK CHRISTOPHER","5A"],
+[66,"DANIEL BASIK ANAK LEUOH","5A"],
+[67,"ERWIN FRANKENSTEIN BAKIR ANAK ENTALANG","5A"],
+[68,"FERDINAND SERING ANAK MICDILTON LAWAI","5A"],
+[69,"FREDDRICKSON SERING ANAK JICKSON DANA","5A"],
+[70,"HENDRY BASIK ANAK MAXWELL","5A"],
+[71,"INDRATHEUS SALLEH ANAK MARK","5A"],
+[72,"MARVENTA MURING ANAK MATHEW MELANA","5A"],
+[73,"NICKLOS LAM ANAK KUJIE","5A"],
+[74,"AIRINE ALIZZA NUIE ANAK BANSA","6A"],
+[75,"ALEXANDER LASA ANAK HENRY","6A"],
+[76,"ASIRA TERRY ANAK ANSI","6A"],
+[77,"CAMELIA SAYU ANAK BUNYAU","6A"],
+[78,"CATALYAUTIE PRINCESS ERRYSSYA ANAK CLARANCE","6A"],
+[79,"CECELIA JAMERY ATUT ANAK TEMARA","6A"],
+[80,"ELVIRA EVA ANAK HARRISON","6A"],
+[81,"FLORENTINA ANAK TONY","6A"],
+[82,"IZABELLA MARSHCELLA ANAK PATIH","6A"],
+[83,"NUR MYA ARLISSYA SEGAYA BINTI ABDULLAH","6A"],
+[84,"REGINA ELISHA ANAK PHILIP ANDING","6A"]
+];
+
+const tbody = document.querySelector("#jadual tbody");
+
+dataMurid.forEach(m => {
+    let row = `
+    <tr id="row${m[0]}">
+        <td>${m[0]}</td>
+        <td>${m[1]}</td>
+        <td>${m[2]}</td>
+        <td><input id="p${m[0]}" placeholder="Nama penjaga"></td>
+        <td>
+            <button class="hadir" onclick="hantar(${m[0]},'${m[1]}','${m[2]}','Hadir')">Hadir</button>
+            <button class="tidak" onclick="hantar(${m[0]},'${m[1]}','${m[2]}','Tidak Hadir')">Tidak</button>
+        </td>
+    </tr>`;
+    tbody.innerHTML += row;
+});
+
+function hantar(id,nama,kelas,status){
+    let penjaga = document.getElementById("p"+id).value;
+
+    if(penjaga === ""){
+        alert("Isi nama penjaga dahulu!");
+        return;
+    }
+
+    fetch(WEB_APP_URL,{
+        method:"POST",
+        body:JSON.stringify({
+            nama:nama,
+            kelas:kelas,
+            penjaga:penjaga,
+            kehadiran:status
+        })
+    })
+    .then(res=>res.json())
+    .then(()=>{
+        let row = document.getElementById("row"+id);
+        row.style.background = status==="Hadir" ? "#bbf7d0" : "#fecaca";
+
+        row.querySelectorAll("button").forEach(b=>{
+            b.disabled = true;
+            b.classList.add("done");
+        });
+    })
+    .catch(()=>alert("Ralat hantar data"));
+}
+</script>
+
+</body>
+</html>
